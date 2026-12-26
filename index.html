@@ -11,7 +11,65 @@
 <header class="topbar"><div class="brand">IRON DOMINION</div><div class="topstat">POLITICAL <b id="pp">120</b></div><div class="topstat">STABILITY <b id="stab">58%</b></div><div class="topstat">WAR SUPPORT <b id="war">42%</b></div><div class="topstat">FACTORIES <b id="fac">18</b></div><div class="topright"><div class="date" id="date">1936 · 14 JAN</div><div class="speedtime"><button data-speed="0">Ⅱ</button><button data-speed="1" class="on">▶</button><button data-speed="2">▶▶</button><button data-speed="4">▶▶▶</button></div></div></header>
 <div class="main" id="main">
 <div class="map" id="map"><svg id="world" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice">
-<rect width="1000" height="650" fill="#71809a"/><path d="M0 0H1000V650H0Z" fill="#7d8a72" opacity=".28"/>
+<rect width="1000" height="650" fill="#7d92a3"/>
+<g stroke="#33423d" stroke-width="1.25" stroke-linejoin="round">
+<!-- British Isles -->
+<path d="M212 210L184 204L160 220L148 252L158 284L182 300L205 286L219 256Z" fill="#9fbe91" data-province="England" data-nation="ENG"/>
+<path d="M160 220L139 202L132 174L149 156L178 164L184 204Z" fill="#9aab84" data-province="Scotland" data-nation="ENG"/>
+<path d="M182 300L168 324L148 346L128 331L132 300L158 284Z" fill="#91ad82" data-province="Wales" data-nation="ENG"/>
+<path d="M112 244L91 218L83 184L99 165L119 177L124 210Z" fill="#9bb58a" data-province="Ireland" data-nation="Neutral"/>
+<!-- Iberia -->
+<path d="M238 432L275 418L314 444L321 494L300 532L258 520L226 478Z" fill="#b6ad72" data-province="Portugal" data-nation="POR"/>
+<path d="M314 444L368 437L406 474L392 526L326 550L300 532L321 494Z" fill="#aaa36e" data-province="Spain" data-nation="SPA"/>
+<path d="M275 418L314 444L368 437L360 390L306 365Z" fill="#bbb47b" data-province="Iberian Highlands" data-nation="SPA"/>
+<!-- France -->
+<path d="M306 365L360 390L368 437L314 444L275 418L270 380Z" fill="#96ad82" data-province="Aquitaine" data-nation="FRA"/>
+<path d="M270 380L306 365L360 390L400 355L374 310L322 304Z" fill="#9db786" data-province="Loire Valley" data-nation="FRA"/>
+<path d="M322 304L374 310L400 355L448 332L421 282L362 276Z" fill="#a2b88c" data-province="Ile-de-France" data-nation="FRA"/>
+<path d="M306 365L322 304L362 276L344 246L290 258L270 320Z" fill="#96b28a" data-province="Brittany and Normandy" data-nation="FRA"/>
+<path d="M400 355L448 332L478 367L438 401L368 437L360 390Z" fill="#879f7c" data-province="Provence" data-nation="FRA"/>
+<!-- Low Countries and Germany -->
+<path d="M344 246L362 276L421 282L437 246L395 224L350 224Z" fill="#8da879" data-province="Benelux" data-nation="Neutral"/>
+<path d="M395 224L437 246L478 244L493 272L448 292L421 282Z" fill="#a8ad70" data-province="Northwest Germany" data-nation="GER"/>
+<path d="M448 292L493 272L526 292L511 337L478 367L448 332L421 282Z" fill="#91aa84" data-province="Ruhr Basin" data-nation="GER"/>
+<path d="M478 244L531 218L578 248L526 292L493 272Z" fill="#bbc087" data-province="Northern Germany" data-nation="GER"/>
+<path d="M526 292L578 248L620 286L592 328L548 346L511 337Z" fill="#9aaa74" data-province="East Germany" data-nation="GER"/>
+<path d="M478 367L511 337L548 346L570 388L526 420L438 401Z" fill="#9ba06c" data-province="Bavaria" data-nation="GER"/>
+<!-- Scandinavia and Denmark -->
+<path d="M458 196L430 164L432 118L464 76L500 92L506 142L493 176Z" fill="#92a17d" data-province="Denmark" data-nation="DEN"/>
+<path d="M520 124L555 82L592 44L635 52L650 104L619 154L574 180L532 166Z" fill="#8e9d79" data-province="Southern Sweden" data-nation="SWE"/>
+<path d="M592 44L635 52L666 18L700 26L724 76L700 122L650 104Z" fill="#9aa486" data-province="Norway" data-nation="NOR"/>
+<path d="M650 104L700 122L724 76L782 96L780 148L730 176L619 154Z" fill="#879b77" data-province="Northern Scandinavia" data-nation="SWE"/>
+<path d="M730 176L780 148L820 174L830 224L782 250L724 226Z" fill="#a8b18a" data-province="Finland" data-nation="FIN"/>
+<!-- Alps and Italy -->
+<path d="M526 420L570 388L624 402L616 442L568 464L520 475Z" fill="#9e9b6d" data-province="Tyrol" data-nation="AUS"/>
+<path d="M438 401L526 420L520 475L478 492L426 458Z" fill="#8fa980" data-province="Northern Italy" data-nation="ITA"/>
+<path d="M478 492L520 475L568 464L586 500L558 536L512 548L486 520Z" fill="#96ad82" data-province="Central Italy" data-nation="ITA"/>
+<path d="M512 548L558 536L598 558L620 592L584 622L536 600Z" fill="#9fae78" data-province="Southern Italy" data-nation="ITA"/>
+<path d="M594 558L646 540L682 558L668 592L620 592Z" fill="#b8b47a" data-province="Sicily" data-nation="ITA"/>
+<!-- Balkans and Danube -->
+<path d="M570 388L592 328L640 344L660 390L624 402Z" fill="#9da773" data-province="Czechoslovakia" data-nation="CZE"/>
+<path d="M548 346L592 328L640 344L624 402L570 388Z" fill="#a39d70" data-province="Western Hungary" data-nation="HUN"/>
+<path d="M624 402L660 390L708 420L696 468L650 488L616 442Z" fill="#aaa178" data-province="Yugoslavia" data-nation="YUG"/>
+<path d="M616 442L650 488L630 530L586 500L568 464Z" fill="#9b9d70" data-province="Adriatic Coast" data-nation="YUG"/>
+<path d="M650 488L696 468L742 482L728 526L684 548L630 530Z" fill="#b2a777" data-province="Greece and Macedonia" data-nation="GRE"/>
+<path d="M660 390L708 420L754 400L768 438L696 468L708 420Z" fill="#a8ac78" data-province="Romania" data-nation="ROM"/>
+<path d="M696 468L768 438L812 458L800 502L742 482Z" fill="#9aa176" data-province="Bulgaria" data-nation="BUL"/>
+<!-- Eastern Europe and Baltics -->
+<path d="M578 248L620 286L640 344L592 328Z" fill="#989f69" data-province="Poland" data-nation="POL"/>
+<path d="M620 286L674 272L700 314L640 344Z" fill="#9ba772" data-province="East Poland" data-nation="POL"/>
+<path d="M674 272L720 262L746 300L700 314Z" fill="#91a178" data-province="Lithuania" data-nation="LIT"/>
+<path d="M720 262L782 250L830 224L828 268L746 300Z" fill="#a8ad82" data-province="Latvia and Estonia" data-nation="BAL"/>
+<path d="M700 314L746 300L828 268L846 316L794 348L754 400L708 420L640 344Z" fill="#7f9a74" data-province="Western Russia" data-nation="SOV"/>
+<path d="M754 400L794 348L846 316L900 350L884 422L812 458L768 438Z" fill="#89966d" data-province="Ukraine" data-nation="SOV"/>
+<path d="M812 458L884 422L930 454L896 508L800 502Z" fill="#aaa175" data-province="Crimea and Black Sea" data-nation="SOV"/>
+<!-- Soviet heartland -->
+<path d="M828 268L900 250L958 282L1000 350L946 410L900 350L846 316Z" fill="#829775" data-province="Central Russia" data-nation="SOV"/>
+<path d="M900 350L946 410L1000 350L1000 650L930 454L884 422Z" fill="#7d906e" data-province="Volga and Caucasus" data-nation="SOV"/>
+</g>
+<g fill="#4f5c57" font-family="Arial" font-size="10" text-anchor="middle" opacity=".9">
+<text x="176" y="240">ENGLAND</text><text x="105" y="190">IRELAND</text><text x="312" y="470">SPAIN</text><text x="366" y="329">FRANCE</text><text x="512" y="311">GERMANY</text><text x="618" y="220">SWEDEN</text><text x="710" y="70">NORWAY</text><text x="526" y="445">ITALY</text><text x="688" y="435">YUGOSLAVIA</text><text x="666" y="328">POLAND</text><text x="870" y="330">USSR</text><text x="748" y="502">GREECE</text>
+</g>
 <path d="M0 85L95 35L205 74L248 180L180 258L88 238L20 180Z" fill="#a2a579" data-province="Greenland Territories" data-nation="Neutral"/>
 <path d="M110 250L210 220L290 285L270 380L180 410L92 350Z" fill="#bdc096" data-province="Low Countries" data-nation="GER"/>
 <path d="M180 410L270 380L320 455L280 535L175 510L145 460Z" fill="#9fbe91" data-province="Southern France" data-nation="FRA"/>
