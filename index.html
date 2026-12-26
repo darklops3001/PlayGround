@@ -103,19 +103,19 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');se
 function renderFocus(){
   const done=window.completedFocuses||[];
   const nodes=[
-    {name:'National Rebirth',x:74,y:4,cls:'root',locked:false},
-    {name:'Rhineland',x:16,y:92,cls:'',locked:false},
-    {name:'Four Year Plan',x:79,y:92,cls:'',locked:false},
-    {name:'Air Force',x:142,y:92,cls:'',locked:false},
-    {name:'Autarky',x:16,y:172,cls:'',locked:false},
-    {name:'Panzer Corps',x:79,y:172,cls:'',locked:false},
-    {name:'Luftwaffe',x:142,y:172,cls:'',locked:false},
-    {name:'Alliances',x:16,y:252,cls:'',locked:false},
-    {name:'Blitzkrieg',x:79,y:252,cls:'',locked:false},
-    {name:'Strategic Bombing',x:142,y:252,cls:'',locked:false},
-    {name:'Anschluss',x:16,y:332,cls:'',locked:true},
-    {name:'Army Expansion',x:79,y:332,cls:'',locked:true},
-    {name:'Navy Reform',x:142,y:332,cls:'',locked:true}
+    {name:'National Rebirth',x:74,y:4,cls:'root',requires:[]},
+    {name:'Rhineland',x:16,y:92,cls:'',requires:['National Rebirth']},
+    {name:'Four Year Plan',x:79,y:92,cls:'',requires:['National Rebirth']},
+    {name:'Air Force',x:142,y:92,cls:'',requires:['National Rebirth']},
+    {name:'Autarky',x:16,y:172,cls:'',requires:['Rhineland']},
+    {name:'Panzer Corps',x:79,y:172,cls:'',requires:['Four Year Plan']},
+    {name:'Luftwaffe',x:142,y:172,cls:'',requires:['Air Force']},
+    {name:'Alliances',x:16,y:252,cls:'',requires:['Autarky']},
+    {name:'Blitzkrieg',x:79,y:252,cls:'',requires:['Panzer Corps']},
+    {name:'Strategic Bombing',x:142,y:252,cls:'',requires:['Luftwaffe']},
+    {name:'Anschluss',x:16,y:332,cls:'',requires:['Alliances']},
+    {name:'Army Expansion',x:79,y:332,cls:'',requires:['Blitzkrieg']},
+    {name:'Navy Reform',x:142,y:332,cls:'',requires:['Strategic Bombing']}
   ];
   const lines=[
     ['l',108,72,108,92],['l',45,150,45,172],['l',108,150,108,172],['l',171,150,171,172],
@@ -125,7 +125,7 @@ function renderFocus(){
   ];
   let html='<div class="treestatus">'+(activeFocus?'In progress: '+activeFocus:'Select a national focus')+'</div><div class="treeprogress"><i style="width:'+progress+'%"></i></div><div class="focustree"><div class="treegrid">';
   html+=lines.map(a=>{if(a[0]=='h')return `<i class="treeline h" style="left:${a[1]}px;top:${a[2]}px;width:${a[3]-a[1]}px"></i>`;if(a[0]=='v')return `<i class="treeline v" style="left:${a[1]}px;top:${a[2]}px;height:${a[3]-a[2]}px"></i>`;return `<i class="treeline l" style="left:${a[1]}px;top:${a[2]}px;width:${Math.hypot(a[3]-a[1],a[4]-a[2])}px;transform:rotate(${Math.atan2(a[4]-a[2],a[3]-a[1])*180/Math.PI}deg)"></i>`}).join('');
-  html+=nodes.map(n=>{const c=(done.includes(n.name)?'done ':n.name===activeFocus?'active ':n.locked?'locked ':'')+n.cls;return `<button class="focusnode focus ${c}" data-name="${n.name}" style="left:${n.x}px;top:${n.y}px" ${n.locked?'data-locked="1"':''}>${n.name.replace(' ','<br>')}</button>`}).join('');
+  html+=nodes.map(n=>{const completed=done.includes(n.name),available=n.requires.every(r=>done.includes(r)),locked=!completed&&!available;const c=(completed?'done ':n.name===activeFocus?'active ':locked?'locked ':'')+n.cls;return `<button class="focusnode focus ${c}" data-name="${n.name}" style="left:${n.x}px;top:${n.y}px" ${locked?'data-locked="1"':''}>${n.name.replace(' ','<br>')}</button>`}).join('');
   html+='</div></div>';$('#leftbody').innerHTML=html;
 }
 renderFocus();
@@ -133,7 +133,7 @@ $$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('a
 function openModal(id){$$('.modal').forEach(m=>m.classList.remove('open'));$('#'+id)?.classList.add('open')}
 $$('.bottombtn[data-modal]').forEach(b=>b.onclick=()=>openModal(b.dataset.modal));$$('.close').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
 $('#map').onclick=e=>{const p=e.target.closest('[data-province]');if(p){$('#provinceName').textContent=p.dataset.province;$('#provinceNation').textContent=p.dataset.nation+' · '+(p.dataset.nation==='GER'?'German Reich':p.dataset.nation==='FRA'?'French Republic':p.dataset.nation==='SOV'?'Soviet Union':p.dataset.nation==='ITA'?'Italian Empire':'Neutral') ;$('#infra').textContent=(55+Math.floor(Math.random()*35))+'%';$('#industry').textContent=4+Math.floor(Math.random()*7)}};
-$('#leftbody').addEventListener('click',e=>{const f=e.target.closest('.focus');if(f){if(f.dataset.locked){toast('Prerequisites are not completed');return}activeFocus=f.dataset.name;progress=0;renderFocus();toast('Focus started: '+activeFocus)}const p=e.target.closest('.policy');if(p){if(pp>=35){pp-=35;war=Math.min(100,war+5);stab=Math.min(100,stab+2);updateStats();toast('Political mobilization increased')}}});
+$('#leftbody').addEventListener('click',e=>{const f=e.target.closest('.focus');if(f){if(f.dataset.locked){toast('Complete the prerequisite focus first');return}if((window.completedFocuses||[]).includes(f.dataset.name)){toast('This focus is already completed');return}if(activeFocus){toast('Finish the active focus first');return}activeFocus=f.dataset.name;progress=0;renderFocus();toast('Focus started: '+activeFocus)}const p=e.target.closest('.policy');if(p){if(pp>=35){pp-=35;war=Math.min(100,war+5);stab=Math.min(100,stab+2);updateStats();toast('Political mobilization increased')}}});
 $$('.diplo button').forEach(b=>b.onclick=()=>{if(pp>=10){pp-=10;updateStats();toast(b.textContent.includes('Alliance')?'Alliance proposal sent':'Relations improved')}});
 $$('.prod').forEach(b=>b.onclick=()=>{const c=+b.dataset.cost;if(fac>=c){fac-=c;updateStats();toast('Military production line added')}else toast('Not enough civilian factories')});
 $$('.speedtime button').forEach(b=>b.onclick=()=>{$$('.speedtime button').forEach(x=>x.classList.remove('on'));b.classList.add('on');speed=+b.dataset.speed});
